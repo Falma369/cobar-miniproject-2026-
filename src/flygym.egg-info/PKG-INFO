@@ -1,0 +1,126 @@
+Metadata-Version: 2.4
+Name: flygym
+Version: 2.0.0rc0
+Summary: NeuroMechFly, a framework for simulating embodied sensorimotor control in adult Drosophila.
+Author-email: Sibo Wang-Chen <sibo.wang@epfl.ch>, Victor Alfred Stimpfling <victor.stimpfling@epfl.ch>, Thomas Ka Chung Lam <thomas.lam@epfl.ch>, Pembe Gizem Özdil <pembe.ozdil@epfl.ch>, Louise Genoud <louise.genoud@epfl.ch>, Femke Hurtak <femke.hurtak@epfl.ch>, Pavan Ramdya <pavan.ramdya@epfl.ch>
+Maintainer-email: Sibo Wang-Chen <sibo.wang@epfl.ch>, Victor Alfred Stimpfling <victor.stimpfling@epfl.ch>, Dominic Dall'Osto <dominic.dallosto@epfl.ch>, Thomas Ka Chung Lam <thomas.lam@epfl.ch>
+License-Expression: Apache-2.0
+Project-URL: homepage, https://neuromechfly.org/
+Project-URL: repository, https://github.com/NeLy-EPFL/cobar-2026
+Project-URL: documentation, https://neuromechfly.org/
+Project-URL: Bug Tracker, https://github.com/NeLy-EPFL/cobar-2026/issues
+Requires-Python: <3.13,>=3.12
+Description-Content-Type: text/markdown
+License-File: LICENSE
+Requires-Dist: mujoco<3.6,>=3.5
+Requires-Dist: numpy<3.0,>=2.0
+Requires-Dist: dm_control @ git+https://github.com/google-deepmind/dm_control.git@80ac24d84e7aa5bfd264948416765cb79f2c6f58
+Requires-Dist: pyyaml<7.0,>=6.0
+Requires-Dist: mediapy<3.0,>=1.2
+Requires-Dist: imageio<3.0,>=2.37
+Requires-Dist: imageio-ffmpeg==0.6.0
+Requires-Dist: jaxtyping==0.3.7
+Requires-Dist: tabulate==0.9.0
+Requires-Dist: black<27.0,>=26.1
+Requires-Dist: ipykernel>=7.1.0
+Requires-Dist: ipython<10.0,>=9.10
+Requires-Dist: pandas<4.0,>=3.0
+Requires-Dist: matplotlib<4.0,>=3.10
+Requires-Dist: ipympl>=0.10.0
+Requires-Dist: joblib>=1.5.3
+Requires-Dist: scikit-learn>=1.8.0
+Requires-Dist: numba>=0.64.0
+Requires-Dist: torch>=2.10.0
+Requires-Dist: opencv-python>=4.13.0.92
+Requires-Dist: pygame>=2.6.1
+Provides-Extra: warp
+Requires-Dist: warp-lang<1.12,>=1.11; extra == "warp"
+Requires-Dist: mujoco_warp<3.6,>=3.5; extra == "warp"
+Provides-Extra: dev
+Requires-Dist: pytest<10.0,>=9.0; extra == "dev"
+Requires-Dist: nbstripout==0.9.0; extra == "dev"
+Dynamic: license-file
+
+# BIOENG 456: Controlling Behavior in Animals and Robots
+
+Welcome to BIOENG 456: **Co**ntrolling **B**ehavior in **A**nimals and **R**obots (CoBAR)! In this course, we will program [NeuroMechFly 2.0](https://www.nature.com/articles/s41592-024-02497-y) (a digital twin of the adult fruit fly *Drosophila melanogaster*) to interact with the environment and perform complex behaviors.
+
+## Getting started
+To begin with the course materials, ensure you have Git, uv, FFmpeg, and Visual Studio Code installed.
+
+### Installing Git
+Git is essential for version control and collaboration. Download and install Git from [git-scm.com](https://git-scm.com/downloads).
+
+### Installing uv
+uv is a Python package manager that simplifies the installation of Python packages and their dependencies. See the [uv installation guide](https://docs.astral.sh/uv/#installation) for installation instructions.
+
+### Installing FFmpeg
+FFmpeg is used for encoding and saving videos of simulations. Check if FFmpeg is already installed by running:
+```sh
+ffmpeg -version
+```
+If FFmpeg is not installed, follow the instructions for your operating system:
+
+**macOS** (using [Homebrew](https://brew.sh)):
+```sh
+brew install ffmpeg
+```
+
+**Windows** (using [winget](https://learn.microsoft.com/en-us/windows/package-manager/winget/)):
+```sh
+winget install --id Gyan.FFmpeg -e --source winget
+```
+After installation, restart your terminal for the `ffmpeg` command to become available.
+
+**Linux (Debian/Ubuntu)**:
+```sh
+sudo apt update && sudo apt install ffmpeg
+```
+
+**Linux (Fedora)**:
+```sh
+sudo dnf install ffmpeg-free
+```
+
+Verify the installation by running:
+```sh
+ffmpeg -version
+```
+
+### Installing Visual Studio Code
+- Download and install [Visual Studio Code](https://code.visualstudio.com)
+- Open Visual Studio Code and navigate to the Extensions view by clicking on the Extensions icon in the Activity Bar on the left side of the window (or by pressing `Ctrl+Shift+X` on Windows/Linux and `Cmd+Shift+X` on Mac).
+- Search for "Python" and install the Python extension provided by Microsoft.
+- Search for "Jupyter" and install the Jupyter extension provided by Microsoft.
+
+### Cloning the repository and setting up the environment
+```sh
+git clone https://github.com/NeLy-EPFL/cobar-2026.git
+cd cobar-2026
+uv sync
+```
+
+### Running the Jupyter Notebooks
+Open the `cobar-2026` folder with Visual Studio Code: **File > Open...**
+
+Open the Explorer view in Visual Studio Code by clicking on the Explorer icon in the Activity Bar on the left side of the window (or by pressing `Ctrl+Shift+E` on Windows/Linux and `Cmd+Shift+E` on Mac).
+
+Open one of the .ipynb files within the Explorer view (e.g., `notebooks/week1/kinematic_replay.ipynb`)
+
+Change the kernel to `flygym` (for how to change kernel, refer to https://code.visualstudio.com/docs/datascience/jupyter-kernel-management)
+
+For more instructions on how to work with Jupyter Notebooks in Visual Studio Code, refer to https://code.visualstudio.com/docs/datascience/jupyter-notebooks.
+
+## Updating the repository
+New materials will be released every week. Update the repository by:
+```sh
+cd cobar-2026
+git pull
+```
+
+## Special notes for rendering on machines without a display
+If you are using a machine without a display (e.g., a server), you will need to change the renderer to EGL. This requires setting the following environment variables before running FlyGym. We recommend adding these lines to the `.venv/bin/activate` file to ensure they are set every time you activate the virtual environment:
+```sh
+echo 'export MUJOCO_GL=egl' >> .venv/bin/activate
+echo 'export PYOPENGL_PLATFORM=egl' >> .venv/bin/activate
+```
